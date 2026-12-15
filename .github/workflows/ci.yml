@@ -63,6 +63,17 @@ jobs:
       run: |
 
         python -m unittest test_app.py
+    
+    - name: Генерация документации (pdoc)
+      run: |
+        pdoc --html app.py --output-dir docs
+
+    - name: Сохранение артефакта документации
+      uses: actions/upload-artifact@v4
+      with:
+        name: python-api-docs
+        path: docs/
+        retention-days: 5
 
  
 
